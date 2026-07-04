@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gelişmiş Sayı Tahmin Oyunu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        :root {
+            /* Varsayılan Tema (Karanlık) */
+            --bg-gradient: linear-gradient(135deg, #1e1e2e 0%, #2d3436 100%);
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --text-color: #f5f6fa;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --modal-bg: rgba(30, 30, 46, 0.95);
+            --danger-color: #ff7675;
+            --success-color: #55efc4;
+            --warning-color: #ffeaa7;
+        }
+
+        body.theme-cicekler {
+            --bg-gradient: linear-gradient(rgba(255, 154, 158, 0.7), rgba(254, 207, 239, 0.7)), url('https://upload.wikimedia.org/wikipedia/commons/7/73/Pink_Cherry_Blossoms.jpg') center/cover no-repeat;
+            --primary-color: #ff758c;
+            --secondary-color: #ff7eb3;
+            --text-color: #2d3436;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --modal-bg: rgba(255, 240, 245, 0.95);
+            --danger-color: #d63031;
+            --success-color: #00b894;
+            --warning-color: #e17055;
+        }
+
+        body.theme-uzay {
+            --bg-gradient: linear-gradient(rgba(10, 10, 20, 0.6), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            --primary-color: #00d2ff;
+            --secondary-color: #3a7bd5;
+            --text-color: #e0e0e0;
+            --glass-bg: rgba(0, 0, 0, 0.4);
+            --glass-border: rgba(0, 210, 255, 0.2);
+            --modal-bg: rgba(10, 10, 20, 0.95);
+        }
+
+        body.theme-orman {
+            --bg-gradient: linear-gradient(rgba(19, 78, 94, 0.6), rgba(113, 178, 128, 0.6)), url('https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            --primary-color: #0ba360;
+            --secondary-color: #3ea055;
+            --text-color: #f1f2f6;
+            --glass-bg: rgba(0, 0, 0, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --modal-bg: rgba(19, 78, 94, 0.95);
+        }
+
+        body.theme-f1 {
+            --bg-gradient: 
+                url('https://upload.wikimedia.org/wikipedia/en/e/e5/Oracle_Red_Bull_Racing_logo.svg') center 20px / 250px no-repeat,
+                linear-gradient(rgba(26, 26, 26, 0.7), rgba(51, 51, 51, 0.7)), 
+                url('f1.jpg') center/cover no-repeat;
+            --primary-color: #e10600;
+            --secondary-color: #ff3333;
+            --text-color: #ffffff;
+            --glass-bg: rgba(0, 0, 0, 0.6);
+            --glass-border: rgba(225, 6, 0, 0.5);
+            --modal-bg: rgba(26, 26, 26, 0.95);
+        }
+
+        body.theme-supernatural {
+            --bg-gradient: linear-gradient(rgba(10, 10, 10, 0.7), rgba(62, 0, 0, 0.7)), url('https://upload.wikimedia.org/wikipedia/commons/b/b3/1967_Chevrolet_Impala_4-Door_Hardtop_front_3.4.jpg') center/cover no-repeat;
+            --primary-color: #8b0000;
+            --secondary-color: #b22222;
+            --text-color: #dcdcdc;
+            --glass-bg: rgba(0, 0, 0, 0.7);
+            --glass-border: rgba(139, 0, 0, 0.5);
+            --modal-bg: rgba(10, 10, 10, 0.95);
+        }
+
+        body.theme-deniz {
+            --bg-gradient: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            --primary-color: #0984e3;
+            --secondary-color: #00cec9;
+            --text-color: #ffffff;
+            --glass-bg: rgba(0, 0, 0, 0.5);
+            --glass-border: rgba(9, 132, 227, 0.5);
+            --modal-bg: rgba(10, 30, 50, 0.95);
+        }
+
+        body.theme-gunbatimi {
+            --bg-gradient: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            --primary-color: #ff7675;
+            --secondary-color: #fdcb6e;
+            --text-color: #ffffff;
+            --glass-bg: rgba(0, 0, 0, 0.5);
+            --glass-border: rgba(255, 118, 117, 0.5);
+            --modal-bg: rgba(50, 20, 10, 0.95);
+        }
+        
+        body.theme-light {
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            --primary-color: #0984e3;
+            --secondary-color: #74b9ff;
+            --text-color: #2d3436;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --modal-bg: rgba(255, 255, 255, 0.95);
+            --danger-color: #d63031;
+            --success-color: #00b894;
+            --warning-color: #e17055;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-gradient);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            transition: background 0.5s ease, color 0.5s ease;
+            overflow: hidden;
+        }
+
+        /* Yardım Butonu */
+        .help-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .help-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, border-color 0.5s, background 0.5s;
+            position: relative;
+        }
+
+        /* Timer UI */
+        .timer-circle {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: var(--bg-gradient);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 800;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 0 15px var(--primary-color);
+            color: var(--text-color);
+            z-index: 2;
+        }
+
+        .timer-danger {
+            border-color: var(--danger-color);
+            box-shadow: 0 0 15px var(--danger-color);
+            animation: pulse-danger 1s infinite;
+        }
+
+        @keyframes pulse-danger {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            color: var(--text-color);
+            font-size: 18px;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(108, 92, 231, 0.3);
+        }
+
+        input[type="number"]::-webkit-inner-spin-button, 
+        input[type="number"]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+
+        button.btn {
+            width: 100%;
+            flex: 1;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+        }
+
+        button.btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        button.btn:active {
+            transform: translateY(1px);
+        }
+        
+        button.btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        button.btn-reset {
+            background: linear-gradient(135deg, #b2bec3, #636e72);
+        }
+
+        .buttons-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        #message {
+            font-size: 16px;
+            font-weight: 600;
+            min-height: 24px;
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .hint { color: var(--warning-color); }
+        .success { color: var(--success-color); animation: pulse 1s infinite; }
+        .error { color: var(--danger-color); }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            opacity: 0.7;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 15px;
+            margin-top: 20px;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 100;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--modal-bg);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            text-align: left;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            color: var(--text-color);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .close-btn:hover { opacity: 1; }
+
+        /* Theme List */
+        .theme-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .theme-item {
+            padding: 10px 15px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .theme-item:hover, .theme-item.active {
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        /* Scoreboard */
+        .score-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .score-item:last-child { border-bottom: none; }
+        
+        .score-rank {
+            font-weight: bold;
+            color: var(--primary-color);
+            width: 25px;
+        }
+
+        /* Utilities */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .shake { animation: shake 0.5s; }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+        
+        .kbd-style {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body class="theme-dark">
+
+    <button class="help-btn" id="openHelpBtn" title="Nasıl Oynanır?">?</button>
+
+    <div class="container" id="gameContainer">
+        <div class="timer-circle" id="timerDisplay">20</div>
+        
+        <h1>Sayıyı Bul!</h1>
+        <p class="subtitle">1 ile 50 arasında bir sayı tuttum.</p>
+
+        <div class="buttons-row" style="margin-bottom: 20px;">
+            <button class="btn" id="timedModeBtn" style="background: var(--success-color); color: #000;">Süreli Oyna</button>
+            <button class="btn" id="untimedModeBtn" style="background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-color);">Süresiz Oyna</button>
+        </div>
+
+        <div class="input-group">
+            <input type="number" id="guessInput" placeholder="Tahmininiz (1-50)" min="1" max="50" autocomplete="off">
+        </div>
+
+        <div id="message">Oyuna başlamak için ilk tahmininizi yapın.</div>
+
+        <div class="buttons-row">
+            <button class="btn" id="guessBtn">Tahmin Et</button>
+            <button class="btn btn-reset" id="resetBtn">Sıfırla</button>
+        </div>
+
+        <div class="stats">
+            <span>Deneme: <span id="attemptCount">0</span></span>
+            <span style="font-size: 12px;"><span class="kbd-style">ESC</span> Tema | <span class="kbd-style">TAB</span> Skor</span>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal-overlay" id="helpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nasıl Oynanır?</h2>
+                <button class="close-btn" data-close="helpModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Amaç:</strong> Bilgisayarın 1 ile 50 arasında tuttuğu rastgele sayıyı en az denemede bulmak.</p>
+                <p><strong>Zaman Sınırı:</strong> Sadece <strong>20 saniyeniz</strong> var! Süre dolduğunda kaybedersiniz.</p>
+                <p><strong>Kısayollar:</strong></p>
+                <ul>
+                    <li><span class="kbd-style">Enter</span> : Tahmini gönderir.</li>
+                    <li><span class="kbd-style">ESC</span> : Tema seçme menüsünü açar/kapatır.</li>
+                    <li><span class="kbd-style">TAB</span> : Basılı tuttuğunuzda skor tablosunu gösterir.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Modal -->
+    <div class="modal-overlay" id="themeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tema Seçimi</h2>
+                <button class="close-btn" data-close="themeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="theme-list" id="themeList">
+                    <div class="theme-item" data-theme="theme-dark">Klasik Koyu (Varsayılan)</div>
+                    <div class="theme-item" data-theme="theme-light">Klasik Açık</div>
+                    <div class="theme-item" data-theme="theme-cicekler">🌸 Çiçekler</div>
+                    <div class="theme-item" data-theme="theme-uzay">🌌 Uzay</div>
+                    <div class="theme-item" data-theme="theme-orman">🌲 Orman</div>
+                    <div class="theme-item" data-theme="theme-f1">🏎️ Formula 1</div>
+                    <div class="theme-item" data-theme="theme-supernatural">👻 Supernatural</div>
+                    <div class="theme-item" data-theme="theme-deniz">🌊 Deniz / Kum</div>
+                    <div class="theme-item" data-theme="theme-gunbatimi">🌇 Gün Batımı</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scoreboard Modal -->
+    <div class="modal-overlay" id="scoreModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🏆 Skor Tablosu</h2>
+                <button class="close-btn" data-close="scoreModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul class="score-list" id="scoreList">
+                    <!-- Skorlar buraya JS ile yüklenecek -->
+                </ul>
+                <p id="noScoreMsg" style="text-align: center; opacity: 0.6; display: none;">Henüz kaydedilmiş bir skor yok.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Oyun Değişkenleri
+        let targetNumber;
+        let attempts;
+        let timeLeft;
+        let timerInterval;
+        let isGameActive = false;
+        let isTimerEnabled = true;
+        const minNum = 1;
+        const maxNum = 50;
+        const maxTime = 50; // 50 saniye
+
+        // DOM Elementleri
+        const guessInput = document.getElementById('guessInput');
+        const guessBtn = document.getElementById('guessBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const messageEl = document.getElementById('message');
+        const attemptCountEl = document.getElementById('attemptCount');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const gameContainer = document.getElementById('gameContainer');
+        const timedModeBtn = document.getElementById('timedModeBtn');
+        const untimedModeBtn = document.getElementById('untimedModeBtn');
+        
+        // Modallar
+        const helpModal = document.getElementById('helpModal');
+        const themeModal = document.getElementById('themeModal');
+        const scoreModal = document.getElementById('scoreModal');
+
+        // --- OYUN MANTIĞI ---
+
+        function initGame() {
+            targetNumber = Math.floor(Math.random() * (maxNum - minNum + 1)) + minNum;
+            attempts = 0;
+            timeLeft = maxTime;
+            isGameActive = false;
+            
+            clearInterval(timerInterval);
+
+            attemptCountEl.textContent = attempts;
+            timerDisplay.textContent = isTimerEnabled ? timeLeft : '∞';
+            timerDisplay.classList.remove('timer-danger');
+            timerDisplay.style.display = isTimerEnabled ? 'flex' : 'none';
+            
+            guessInput.value = '';
+            guessInput.disabled = false;
+            guessBtn.disabled = false;
+            
+            messageEl.textContent = 'Oyuna başlamak için ilk tahmininizi yapın.';
+            messageEl.className = '';
+            guessInput.focus();
+        }
+
+        function startGameTimer() {
+            if (!isTimerEnabled) return;
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = timeLeft;
+                
+                if (timeLeft <= 5) {
+                    timerDisplay.classList.add('timer-danger');
+                }
+
+                if (timeLeft <= 0) {
+                    endGame(false);
+                }
+            }, 1000);
+        }
+
+        function handleGuess() {
+            const guess = parseInt(guessInput.value);
+
+            if (isNaN(guess) || guess < minNum || guess > maxNum) {
+                showMessage(`Lütfen ${minNum} ile ${maxNum} arasında geçerli bir sayı girin!`, 'error');
+                shakeContainer();
+                return;
+            }
+
+            // İlk tahminde sayacı başlat
+            if (!isGameActive) {
+                isGameActive = true;
+                startGameTimer();
+            }
+
+            attempts++;
+            attemptCountEl.textContent = attempts;
+
+            if (guess === targetNumber) {
+                endGame(true);
+            } else if (guess < targetNumber) {
+                showMessage(' Daha büyük bir sayı deneyin. ⬆️', 'hint');
+                guessInput.value = '';
+                guessInput.focus();
+            } else {
+                showMessage(' Daha küçük bir sayı deneyin. ⬇️', 'hint');
+                guessInput.value = '';
+                guessInput.focus();
+            }
+        }
+
+        function endGame(isWin) {
+            clearInterval(timerInterval);
+            isGameActive = false;
+            guessInput.disabled = true;
+            guessBtn.disabled = true;
+
+            if (isWin) {
+                showMessage(`Tebrikler! Sayıyı ${attempts}. denemede buldunuz.`, 'success');
+                saveScore(attempts, isTimerEnabled ? timeLeft : 'Süresiz');
+            } else {
+                showMessage(`Süre doldu! Kaybettiniz. Sayı: ${targetNumber}`, 'error');
+                timerDisplay.textContent = "0";
+            }
+        }
+
+        function showMessage(msg, type) {
+            messageEl.textContent = msg;
+            messageEl.className = type;
+        }
+
+        function shakeContainer() {
+            gameContainer.classList.add('shake');
+            setTimeout(() => {
+                gameContainer.classList.remove('shake');
+            }, 500);
+        }
+
+        // --- SKOR TABLOSU MANTIĞI (LocalStorage) ---
+
+        function saveScore(attempts, timeRemaining) {
+            let scores = JSON.parse(localStorage.getItem('guessGameScores')) || [];
+            scores.push({ attempts: attempts, timeRemaining: timeRemaining, date: new Date().toLocaleDateString() });
+            
+            // Sıralama: En az deneme, sonra en fazla kalan süre
+            scores.sort((a, b) => {
+                if (a.attempts === b.attempts) {
+                    return b.timeRemaining - a.timeRemaining;
+                }
+                return a.attempts - b.attempts;
+            });
+            
+            // Sadece ilk 10 skoru tut
+            scores = scores.slice(0, 10);
+            localStorage.setItem('guessGameScores', JSON.stringify(scores));
+            renderScoreboard();
+        }
+
+        function renderScoreboard() {
+            const scores = JSON.parse(localStorage.getItem('guessGameScores')) || [];
+            const scoreList = document.getElementById('scoreList');
+            const noScoreMsg = document.getElementById('noScoreMsg');
+            
+            scoreList.innerHTML = '';
+            
+            if (scores.length === 0) {
+                noScoreMsg.style.display = 'block';
+            } else {
+                noScoreMsg.style.display = 'none';
+                scores.forEach((score, index) => {
+                    const li = document.createElement('li');
+                    li.className = 'score-item';
+                    li.innerHTML = `
+                        <div>
+                            <span class="score-rank">#${index + 1}</span> 
+                            ${score.attempts} Deneme
+                        </div>
+                        <div style="text-align:right;">
+                            <small style="opacity:0.7">${score.date}</small><br>
+                            Kalan Süre: ${score.timeRemaining}s
+                        </div>
+                    `;
+                    scoreList.appendChild(li);
+                });
+            }
+        }
+
+        // --- TEMA MANTIĞI ---
+
+        function applyTheme(themeName) {
+            document.body.className = themeName;
+            localStorage.setItem('guessGameTheme', themeName);
+            
+            // Menüdeki aktif öğeyi güncelle
+            document.querySelectorAll('.theme-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.theme === themeName) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        function loadSavedTheme() {
+            const savedTheme = localStorage.getItem('guessGameTheme') || 'theme-dark';
+            applyTheme(savedTheme);
+        }
+
+        // Tema öğelerine tıklama
+        document.querySelectorAll('.theme-item').forEach(item => {
+            item.addEventListener('click', () => {
+                applyTheme(item.dataset.theme);
+                closeModal(themeModal);
+                guessInput.focus();
+            });
+        });
+
+        // --- MODAL YÖNETİMİ ---
+
+        function openModal(modal) {
+            // Önce tüm modalları kapat
+            [helpModal, themeModal, scoreModal].forEach(m => closeModal(m));
+            modal.classList.add('active');
+        }
+
+        function closeModal(modal) {
+            modal.classList.remove('active');
+        }
+
+        document.querySelectorAll('.close-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const modalId = e.target.getAttribute('data-close');
+                closeModal(document.getElementById(modalId));
+                guessInput.focus();
+            });
+        });
+
+        document.getElementById('openHelpBtn').addEventListener('click', () => openModal(helpModal));
+
+        // --- EVENT LISTENERS (KLAVYE & BUTONLAR) ---
+
+        guessBtn.addEventListener('click', handleGuess);
+        resetBtn.addEventListener('click', initGame);
+
+        guessInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleGuess();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            // ESC ile tema menüsü veya modal kapatma
+            if (e.key === 'Escape') {
+                const activeModal = document.querySelector('.modal-overlay.active');
+                if (activeModal && activeModal !== themeModal) {
+                    closeModal(activeModal);
+                } else if (activeModal === themeModal) {
+                    closeModal(themeModal);
+                } else {
+                    openModal(themeModal);
+                }
+            }
+            
+            // TAB ile skor tablosu gösterme
+            if (e.key === 'Tab') {
+                e.preventDefault(); // Varsayılan sekme geçişini engelle
+                if (!scoreModal.classList.contains('active')) {
+                    openModal(scoreModal);
+                }
+            }
+        });
+
+        // TAB bırakıldığında skor tablosunu kapatma (Basılı tutma mantığı)
+        document.addEventListener('keyup', function(e) {
+            if (e.key === 'Tab') {
+                closeModal(scoreModal);
+                guessInput.focus();
+            }
+        });
+
+        // Başlangıç Kurulumları
+        timedModeBtn.addEventListener('click', () => {
+            isTimerEnabled = true;
+            timedModeBtn.style.background = 'var(--success-color)';
+            timedModeBtn.style.color = '#000';
+            untimedModeBtn.style.background = 'var(--glass-bg)';
+            untimedModeBtn.style.color = 'var(--text-color)';
+            initGame();
+        });
+
+        untimedModeBtn.addEventListener('click', () => {
+            isTimerEnabled = false;
+            untimedModeBtn.style.background = 'var(--success-color)';
+            untimedModeBtn.style.color = '#000';
+            timedModeBtn.style.background = 'var(--glass-bg)';
+            timedModeBtn.style.color = 'var(--text-color)';
+            initGame();
+        });
+
+        loadSavedTheme();
+        renderScoreboard();
+        initGame();
+    </script>
+</body>
+</html>
