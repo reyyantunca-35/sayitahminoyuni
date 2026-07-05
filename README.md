@@ -50,3 +50,4 @@ git push -u origin main
 5. 1-2 dakika bekleyin. Sayfayı yenilediğinizde üst kısımda sitenizin canlı linki görünecektir: `https://kullanici_adiniz.github.io/depo_adiniz/`
 
 Artık web siteniz dünya çapında erişime hazır! 🚀
+"# sayitahminoyuni" 
